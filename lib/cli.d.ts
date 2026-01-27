@@ -1,3 +1,3 @@
-#!/bin/env node
+#!/usr/bin/env node
 export {};
 //# sourceMappingURL=cli.d.ts.map
