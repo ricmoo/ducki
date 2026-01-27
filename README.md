@@ -65,15 +65,15 @@ Running the CLI from a project folder with no paths will default to `"."`.
  Project Name: gremlin-device
  Project File: gremlin-device.kicad_pro
 
-   rendering:  output/head/render-front.jpg
-   rendering:  output/head/render-back.jpg
-   plotting:   output/head/sch.svg
-   plotting:   output/head/sch-power.svg
-   plotting:   output/head/sch-mcu.svg
-   plotting:   output/head/sch-output.svg
-   plotting:   output/head/sch-input.svg
-   plotting:   output/head/sch-secure.svg
-   rendering:  output/head/fly-around.gif
+   rendering:  output/render-front.jpg
+   rendering:  output/render-back.jpg
+   plotting:   output/sch.svg
+   plotting:   output/sch-power.svg
+   plotting:   output/sch-mcu.svg
+   plotting:   output/sch-output.svg
+   plotting:   output/sch-input.svg
+   plotting:   output/sch-secure.svg
+   rendering:  output/fly-around.gif
 ```
 
 
