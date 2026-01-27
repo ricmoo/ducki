@@ -7,15 +7,16 @@ import { Script } from "./script.js";
 
 const argv = process.argv.slice(2);
 
-if (argv.length !== 1) {
-    console.log("Usage: node cli PROJECT_PATH");
-    process.exit(1);
-}
+// No folder specified; use current folder
+if (argv.length === 0) { argv.push("."); }
 
 (async function() {
-    const script = new Script(join(argv[0], "ducki.js"));
-    await script.run();
-})().catch((e) => {
-    console.log("ERROR");
-    console.log(e);
-});
+    for (const path of argv) {
+        try {
+            const script = new Script(join(path, "ducki.js"));
+            await script.run();
+        } catch (e: any) {
+            console.log(`Error: ${ e.message } (${ path })`);
+        }
+    }
+})();

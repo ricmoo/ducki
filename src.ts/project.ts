@@ -116,7 +116,7 @@ export class Project {
         if (filename == null) { filename = "temp-output.png"; }
         filename = _resolve(this.projectFolder, filename);
         if (!filename.endsWith(".png") && !filename.endsWith(".jpg")) {
-            throw new Error("Invalid image filename");
+            throw new Error("Invalid image filename ${ JSON.stringify(filename) }");
         }
 
         console.log("GENERATING:", filename);
@@ -136,6 +136,8 @@ export class Project {
         args.push("--height", String(size.height));
 
         args.push(this.pcbFilename);
+
+        fs.mkdirSync(dirname(filename), { recursive: true });
 
         const result = run(this.cmd, args);
 
