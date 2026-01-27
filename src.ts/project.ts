@@ -12,20 +12,13 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 import type { XYZ } from "./quat.js";
-export XYZ;
-
 
 export function resolve(...path: Array<string>): string {
     return _resolve(__dirname, "..", ...path);
 }
 
-/*
-export interface XYZ {
-    x?: number,
-    y?: number,
-    z?: number
-}
-*/
+export type { XYZ } from "./quat.js";
+
 export interface Size {
     height?: number,
     width?: number

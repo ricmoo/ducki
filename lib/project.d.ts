@@ -1,26 +1,23 @@
+import type { XYZ } from "./quat.js";
 export declare function resolve(...path: Array<string>): string;
-export interface RenderXYZ {
-    x?: number;
-    y?: number;
-    z?: number;
-}
-export interface RenderSize {
+export type { XYZ } from "./quat.js";
+export interface Size {
     height?: number;
     width?: number;
 }
 export interface FlyAroundOptions {
     perspective?: boolean;
     zoom?: number;
-    rotate?: RenderXYZ;
-    size?: RenderSize;
+    rotate?: XYZ;
+    size?: Size;
 }
 export interface PlotOptions {
 }
 export interface RenderOptions {
     perspective?: boolean;
     zoom?: number;
-    rotate?: RenderXYZ;
-    size?: RenderSize;
+    rotate?: XYZ;
+    size?: Size;
 }
 export declare class Project {
     readonly cmd: string;
