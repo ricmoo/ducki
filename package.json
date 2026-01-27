@@ -1,38 +1,37 @@
 {
+  "author": "Richard Moore <me@ricmoo.com>",
   "bin": {
     "ducki": "lib/cli.js"
   },
-  "name": "ducki",
-  "version": "0.0.2",
-  "description": "Simple utility scripts for exporting KiCad images.",
-  "main": "lib/index.js",
-  "scripts": {
-    "auto-build": "npm run build -- -w",
-    "build": "tsc --project tsconfig.json",
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "bugs": {
+    "url": "https://github.com/ricmoo/ducki/issues"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ricmoo/ducki.git"
+  "dependencies": {
+    "gif-encoder-2": "^1.0.5",
+    "pngjs": "^7.0.0"
   },
+  "description": "Simple CLI for working with KiCad projects.",
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3"
+  },
+  "homepage": "https://github.com/ricmoo/ducki#readme",
   "keywords": [
     "KiCad",
     "render",
     "pcb"
   ],
-  "author": "Richard Moore <me@ricmoo.com>",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/ricmoo/ducki/issues"
+  "main": "lib/index.js",
+  "name": "ducki",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ricmoo/ducki.git"
   },
-  "homepage": "https://github.com/ricmoo/ducki#readme",
-  "devDependencies": {
-    "typescript": "^5.7.3"
+  "scripts": {
+    "auto-build": "npm run build -- -w",
+    "build": "tsc --project tsconfig.json",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "dependencies": {
-    "@types/node": "^22.13.0",
-    "@types/quaternion": "^1.3.3",
-    "jimp": "^1.6.0",
-    "quaternion": "^2.0.2"
-  }
+  "version": "0.0.3"
 }
