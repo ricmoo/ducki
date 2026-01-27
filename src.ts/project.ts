@@ -12,19 +12,21 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 import type { XYZ } from "./quat.js";
+export XYZ;
 
 
 export function resolve(...path: Array<string>): string {
     return _resolve(__dirname, "..", ...path);
 }
 
-export interface RenderXYZ {
+/*
+export interface XYZ {
     x?: number,
     y?: number,
     z?: number
 }
-
-export interface RenderSize {
+*/
+export interface Size {
     height?: number,
     width?: number
 }
@@ -33,9 +35,9 @@ export interface FlyAroundOptions {
     perspective?: boolean;
     zoom?: number,
 
-    rotate?: RenderXYZ,
+    rotate?: XYZ,
 
-    size?: RenderSize
+    size?: Size
 }
 
 export interface PlotOptions {
@@ -48,13 +50,13 @@ export interface RenderOptions {
     zoom?: number,
 
 //    pan?: RenderXYZ,
-    rotate?: RenderXYZ,
+    rotate?: XYZ,
 //    pivot?: RenderXYZ,
 
-    size?: RenderSize
+    size?: Size
 }
 
-function flatXYZ(xyz?: RenderXYZ): string {
+function flatXYZ(xyz?: XYZ): string {
     if (xyz == null) { return "0,0,0"; }
 
     return "'" + [
@@ -64,7 +66,7 @@ function flatXYZ(xyz?: RenderXYZ): string {
     ].join(",") + "'";
 }
 
-function normalizeSize(size?: RenderSize): { width: number, height: number } {
+function normalizeSize(size?: Size): { width: number, height: number } {
     if (size == null) { return { width: 512, height: 512 }; }
     let { width, height } = size;
     if (width != null) {
@@ -156,8 +158,6 @@ export class Project {
     plot(folder: string, options?: PlotOptions): void {
         if (options == null) { options = { }; }
 
-        console.log("GENERATING:", folder);
-
         const args: Array<string> = [
             "sch", "export", "svg", "--output", ".ducki-tmp"
         ];
@@ -182,7 +182,7 @@ export class Project {
             let name = match[1];
             name = (name === this.projectName) ? "sch.svg": (`sch-${ name }.svg`);
 
-            console.log("GENERATING:", join(folder, name));
+            console.log("   plotting:  ", join(folder, name));
 
             fs.renameSync(filename, join(this.projectFolder, folder, name));
         }
@@ -228,13 +228,13 @@ export class Project {
     }
 
     render(filename: string, options?: RenderOptions): void {
-        console.log("GENERATING:", filename);
+        console.log("   rendering: ", filename);
         return this._render(filename, options ?? { })
     }
 
     flyaround(filename: string, options?: FlyAroundOptions): void {
         if (options == null) { options = { }; }
-        console.log("GENERATING:", filename);
+        console.log("   rendering: ", filename);
         const perspective = options.perspective ?? false;
         const zoom = options.zoom ?? 0.8;
 

@@ -20,6 +20,8 @@ export function resolve(...args: Array<string>): string {
     return baseResolve(...args);
 }
 
+export const version = JSON.parse(fs.readFileSync(resolve("package.json")).toString()).version;
+
 const Paths = [
     "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
 //    join(homedir(), ".ducki/Kicad/KiCad.app/Contents/MacOS/kicad-cli"),
